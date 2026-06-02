@@ -1,6 +1,5 @@
 plugins {
     id 'com.android.application'
-    id 'kotlin-android' 
     id 'dev.flutter.flutter-gradle-plugin'
 }
 
@@ -22,7 +21,7 @@ def flutterVersionName = localProperties.getProperty('flutter.versionName') ?: '
 
 android {
     namespace 'it.aesys.flutter_cast_video_example'
-    compileSdk 34
+    compileSdk 36
 
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
@@ -46,10 +45,8 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
-    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile) {
-        kotlinOptions {
-            jvmTarget = "17"
-        }
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_17
     }
 
     buildTypes {
