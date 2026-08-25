@@ -27,6 +27,7 @@ class ChromeCastController: NSObject, FlutterPlatformView {
         self.channel = FlutterMethodChannel(name: "flutter_cast_video/chromeCast_\(viewId)", binaryMessenger: registrar.messenger())
         self.chromeCastButton = GCKUICastButton(frame: frame)
         super.init()
+        self.chromeCastButton.delegate = self
         self.configure(arguments: args)
     }
 
@@ -307,5 +308,40 @@ extension ChromeCastController : GCKRemoteMediaClientListener {
           retCode = 3;
         }
         channel.invokeMethod("chromeCast#didPlayerStatusUpdated", arguments: retCode)
+    }
+}
+
+// MARK: - GCKUICastButtonDelegate
+extension ChromeCastController: GCKUICastButtonDelegate {
+
+    func castButtonDidTap(toPresentLocalNetworkAccessPermissionDialog castButton: GCKUICastButton) {
+
+        guard let rootVC = UIApplication.shared.windows.first(where: { $0.isKeyWindow })?.rootViewController else {
+            GCKCastContext.sharedInstance().discoveryManager.startDiscovery()
+            return
+        }
+
+        let alert = UIAlertController(
+            title: "This app needs Local Network Access to Cast",
+            message: "To connect to your devices, this app needs access to your Wi-Fi network.\n\nTo Cast, select “Continue” when the app asks to connect to your local network. You can also allow this later in iOS Settings for this app.",
+            preferredStyle: .alert
+        )
+
+        alert.addAction(UIAlertAction(title: "Continue", style: .default, handler: { _ in
+            GCKCastContext.sharedInstance().discoveryManager.startDiscovery()
+        }))
+
+        alert.addAction(UIAlertAction(title: "Learn more", style: .cancel, handler: { _ in
+            if let url = URL(string: "https://support.google.com/chromecast/answer/10063094") {
+                UIApplication.shared.open(url)
+            }
+        }))
+
+        rootVC.present(alert, animated: true)
+    }
+
+    // This one was already correct
+    func castButtonDidTap(_ castButton: GCKUICastButton, toPresentDialogFor castState: GCKCastState) {
+        GCKCastContext.sharedInstance().presentCastDialog()
     }
 }
