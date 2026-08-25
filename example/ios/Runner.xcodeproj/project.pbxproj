@@ -50,6 +50,8 @@
 		B642D7F62F6101F900C8E795 /* flutter_cast_video */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = flutter_cast_video; path = ../../ios/flutter_cast_video; sourceTree = "<group>"; };
 		B6A9E15D2F610F9400045D85 /* GeneratedPluginRegistrant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneratedPluginRegistrant.swift; sourceTree = "<group>"; };
 		E6BA45C6449F6A75214EDD8F /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
+		784666492D4C4C64000A1A5F /* FlutterFramework */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = FlutterFramework; path = Flutter/ephemeral/Packages/.packages/FlutterFramework; sourceTree = "<group>"; };
+		78DABEA22ED26510000E7860 /* flutter_cast_video */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = flutter_cast_video; path = ../../ios/flutter_cast_video; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -86,6 +88,8 @@
 		9740EEB11CF90186004384FC /* Flutter */ = {
 			isa = PBXGroup;
 			children = (
+				78DABEA22ED26510000E7860 /* flutter_cast_video */,
+				784666492D4C4C64000A1A5F /* FlutterFramework */,
 				78E0A7A72DC9AD7400C4905E /* FlutterGeneratedPluginSwiftPackage */,
 				B642D7F62F6101F900C8E795 /* flutter_cast_video */,
 				3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */,
