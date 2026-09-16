@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "flutter_cast_video",
     platforms: [
-        .iOS("15.0")  // Match your plugin's min iOS version
+        .iOS("16.0")  // Match your plugin's min iOS version
     ],
     products: [
         .library(name: "flutter-cast-video", targets: ["flutter_cast_video"])
