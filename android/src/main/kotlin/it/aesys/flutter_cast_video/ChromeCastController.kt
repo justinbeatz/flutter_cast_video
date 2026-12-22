@@ -57,21 +57,11 @@ class ChromeCastController(
         val iconA = (creationParams?.get("iconAlpha") as? Int) ?: 255
         val iconColor = android.graphics.Color.argb(iconA, iconR, iconG, iconB)
 
-        chromeCastButton.post {
-            try {
-                val field = MediaRouteButton::class.java.getDeclaredField("mRemoteIndicator")
-                field.isAccessible = true
-                val indicator = field.get(chromeCastButton) as? android.graphics.drawable.Drawable
-                android.util.Log.d("ChromeCast", "indicator: $indicator")
-                indicator?.let {
-                    val wrapped = DrawableCompat.wrap(it.mutate())
-                    DrawableCompat.setTint(wrapped, iconColor)
-                    chromeCastButton.setRemoteIndicatorDrawable(wrapped)
-                    android.util.Log.d("ChromeCast", "Tint applied: $iconColor")
-                } ?: android.util.Log.e("ChromeCast", "indicator is null after post")
-            } catch (e: Exception) {
-                android.util.Log.e("ChromeCast", "Reflection failed: ${e.message}")
-            }
+        // The icon is loaded here because the button loads its own later, after the color was set
+        ContextCompat.getDrawable(chromeCastButton.context, androidx.mediarouter.R.drawable.mr_button_dark)?.let {
+            val indicator = DrawableCompat.wrap(it.mutate())
+            DrawableCompat.setTint(indicator, iconColor)
+            chromeCastButton.setRemoteIndicatorDrawable(indicator)
         }
     }
 
