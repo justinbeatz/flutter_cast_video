@@ -45,10 +45,10 @@ class ChromeCastController: NSObject, FlutterPlatformView {
     private func setTint(arguments args: Any?) {
         guard
             let args = args as? [String: Any],
-            let red = args["red"] as? CGFloat,
-            let green = args["green"] as? CGFloat,
-            let blue = args["blue"] as? CGFloat,
-            let alpha = args["alpha"] as? Int else {
+            let red = args["iconRed"] as? CGFloat,
+            let green = args["iconGreen"] as? CGFloat,
+            let blue = args["iconBlue"] as? CGFloat,
+            let alpha = args["iconAlpha"] as? Int else {
                 print("Invalid color")
                 return
         }
